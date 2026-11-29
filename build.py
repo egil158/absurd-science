@@ -42,7 +42,6 @@ def read_cases():
                     ranks.add(int(rank)); c['featured_rank'] = int(rank)
                 else: c['featured_rank'] = 0
                 rows.append(c)
-            if len(rows) > 1000: raise ValueError(f'{path.name}: maximum 1000 papers per field')
             if not rows: continue
             field = rows[0]['field']
             if field in fields or any(c['field'] != field for c in rows):

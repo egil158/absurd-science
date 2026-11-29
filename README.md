@@ -4,7 +4,7 @@ An English-language collection of curious and contested published empirical find
 
 ## Source of truth: CSV files
 
-Each `data/*.csv` contains one field. Existing subfields and topics are preserved. Each discipline has a maximum of 1,000 entries. All files use the same columns, in this order:
+Each `data/*.csv` contains one field. Existing subfields and topics are preserved. All files use the same columns, in this order:
 
 ```
 field,sub,topic,headline,title,venue,year,url,note,featured_rank
@@ -13,7 +13,7 @@ field,sub,topic,headline,title,venue,year,url,note,featured_rank
 - `field`, `sub`, `topic`, `headline`, `title`, `venue`, `year`, `url`, and `note` are required.
 - `featured_rank`: blank for a regular entry; a unique integer 1–20 across all files for the front-page selection. To swap ranks, edit both entries before building. The featured category is generated, never duplicated.
 - Add an entire discipline by creating a new CSV with the same header and a unique `field` name. The build detects it automatically. Save as UTF-8 CSV. Quote commas, quotes and line breaks using normal CSV rules.
-- The build checks required fields, URL formats, duplicate source URLs, field consistency, a 1,000-entry limit per discipline, and duplicate ranks. It does not verify bibliographic facts or replication claims.
+- The build checks required fields, URL formats, duplicate source URLs, field consistency, and duplicate ranks. It does not verify bibliographic facts or replication claims.
 
 ## Empirical Crisis
 
@@ -37,7 +37,7 @@ If you prefer **Deploy from a branch**, select `main` / `(root)` in Pages settin
 
 ## Notes and editorial scope
 
-The current archive excludes explicitly methodological demonstrations, deliberately satirical papers, and selected follow-up or review papers. It focuses on original empirical research with unusual claims or interpretations. The Top 20 is editorial, not a ranking of research validity. Inclusion is not a determination that a paper failed replication. Added records were checked against publication pages or bibliographic/abstract records, not systematically against full text; inherited records were not comprehensively reverified. The six discipline categories display clickable editorial headlines and journal names, with filters by discipline, subfield, topic and keyword. All matching entries are displayed as a compact list. Original titles, years and notes remain in the CSV/editor. All data remain in the CSV files. The 1,000-entry limit is a technical capacity, not a claim about the current number of curated cases.
+The current archive excludes explicitly methodological demonstrations, deliberately satirical papers, and selected follow-up or review papers. It focuses on original empirical research with unusual claims or interpretations. The Top 20 is editorial, not a ranking of research validity. Inclusion is not a determination that a paper failed replication. Added records were checked against publication pages or bibliographic/abstract records, not systematically against full text; inherited records were not comprehensively reverified. The six discipline categories display clickable editorial headlines and journal names, with filters by discipline, subfield, topic and keyword. All matching entries are displayed as a compact list. Original titles, years and notes remain in the CSV/editor. All data remain in the CSV files.
 
 ## Minimal list edition
 

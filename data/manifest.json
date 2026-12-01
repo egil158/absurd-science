@@ -1,18 +1,8 @@
 [
   {
-    "file": "data/economics_finance.csv",
-    "field": "Economics & Finance",
-    "count": 304
-  },
-  {
-    "file": "data/marketing_consumer_research.csv",
-    "field": "Marketing & Consumer Research",
-    "count": 73
-  },
-  {
-    "file": "data/medicine.csv",
-    "field": "Medicine",
-    "count": 830
+    "file": "data/psychology.csv",
+    "field": "Psychology",
+    "count": 1080
   },
   {
     "file": "data/neuroscience.csv",
@@ -25,9 +15,14 @@
     "count": 200
   },
   {
-    "file": "data/psychology.csv",
-    "field": "Psychology",
-    "count": 1080
+    "file": "data/medicine.csv",
+    "field": "Medicine",
+    "count": 830
+  },
+  {
+    "file": "data/economics_finance.csv",
+    "field": "Economics & Finance",
+    "count": 304
   },
   {
     "file": "data/replication_across_fields.csv",

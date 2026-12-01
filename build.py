@@ -10,12 +10,20 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 COLUMNS = ['field','sub','topic','headline','title','venue','year','url','note','featured_rank']
 TOP = '__top20__'
+FIELD_ORDER = ('Psychology', 'Neuroscience', 'Political Science', 'Medicine',
+               'Economics & Finance', 'Large-Scale Empirical Crisis')
+EXCLUDED_FIELDS = {'Marketing & Consumer Research'}
+
+def field_order(field):
+    return (FIELD_ORDER.index(field), '') if field in FIELD_ORDER else (len(FIELD_ORDER), field.casefold())
 EMPIRICAL_CRISIS = 'Empirical Crisis'
 e = lambda value: escape(str(value), quote=True)
 
 def read_cases():
     cases, manifest, urls, ranks, fields = [], [], set(), set(), set()
     for path in sorted((ROOT/'data').glob('*.csv')):
+        if path.name == 'marketing_consumer_research.csv':
+            continue
         with path.open(encoding='utf-8-sig', newline='') as f:
             reader = csv.DictReader(f)
             if reader.fieldnames != COLUMNS:
@@ -26,6 +34,7 @@ def read_cases():
                 if None in c or any(v is None for v in c.values()):
                     raise ValueError(f'{where}: wrong number of columns')
                 if not any(c.values()): continue
+                if c['field'] in EXCLUDED_FIELDS: continue
                 if any(not c[k].strip() for k in COLUMNS[:9]):
                     raise ValueError(f'{where}: missing required field')
                 if c['field'] == TOP: raise ValueError(f'{where}: reserved field name')
@@ -50,6 +59,8 @@ def read_cases():
             manifest.append({'file': 'data/'+path.name,'field':field,'count':len(rows)})
     if not cases: raise ValueError('No cases in data/*.csv')
     normalize_tags(cases)
+    cases.sort(key=lambda c: field_order(c['field']))
+    manifest.sort(key=lambda m: field_order(m['field']))
     if len(ranks) != 20: print(f'Warning: {len(ranks)} of 20 featured ranks assigned')
     return cases, manifest
 

@@ -2,7 +2,7 @@
   {
     "file": "data/economics_finance.csv",
     "field": "Economics & Finance",
-    "count": 240
+    "count": 286
   },
   {
     "file": "data/marketing_consumer_research.csv",
@@ -22,7 +22,7 @@
   {
     "file": "data/political_science.csv",
     "field": "Political Science",
-    "count": 225
+    "count": 264
   },
   {
     "file": "data/psychology.csv",
